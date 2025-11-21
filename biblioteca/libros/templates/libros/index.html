@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Libros</title>
+</head>
+<body>
+    <h1>Catálogo de la Biblioteca</h1>
+
+    {% if libros %}
+        <h2>Libros Disponibles:</h2>
+        <ul>
+        {% for libro in libros %}
+            <li>
+                <strong>{{ libro.titulo }}</strong> por {{ libro.autor }} 
+                (ISBN: {{ libro.isbn }}) - {{ libro.precio }} €
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>Aún no hay libros en el catálogo.</p>
+    {% endif %}
+
+    <hr>
+    <p>Para añadir libros, inicia sesión en la <a href="/admin">interfaz de administración</a>.</p>
+</body>
+</html>
